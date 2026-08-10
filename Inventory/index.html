@@ -1,0 +1,175 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student CRUD System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Student CRUD System</h1>
+
+    <!-- Form -->
+    <div class="form-box">
+
+        <input type="text" id="studentId" placeholder="Student ID">
+        <input type="text" id="firstName" placeholder="First Name">
+        <input type="text" id="lastName" placeholder="Last Name">
+        <input type="number" id="age" placeholder="Age">
+
+        <div class="buttons">
+            <button onclick="addStudent()" class="btn-add">Add</button>
+            <button onclick="updateStudent()" class="btn-update">Update</button>
+            <button onclick="deleteStudent()" class="btn-delete">Delete</button>
+            <button onclick="clearForm()" class="btn-clear">Clear</button>
+        </div>
+
+    </div>
+
+    <!-- Student Table -->
+    <div class="table-box">
+
+        <h2>Student Records</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Student ID</th>
+                    <th>First Name</th>
+                    <th>Last Name</th>
+                    <th>Age</th>
+                </tr>
+            </thead>
+
+            <tbody id="studentTable">
+                <!-- Data will appear here -->
+            </tbody>
+        </table>
+
+    </div>
+
+</div>
+
+<script>
+
+let students = [];
+
+// CREATE
+function addStudent() {
+
+    let id = document.getElementById("studentId").value;
+    let firstName = document.getElementById("firstName").value;
+    let lastName = document.getElementById("lastName").value;
+    let age = document.getElementById("age").value;
+
+    if (id === "" || firstName === "" || lastName === "" || age === "") {
+        alert("Please complete all fields.");
+        return;
+    }
+
+    students.push({
+        id: id,
+        firstName: firstName,
+        lastName: lastName,
+        age: age
+    });
+
+    displayStudents();
+    clearForm();
+
+    alert("Student added successfully!");
+}
+
+
+// READ
+function displayStudents() {
+
+    let table = document.getElementById("studentTable");
+
+    table.innerHTML = "";
+
+    students.forEach(function(student) {
+
+        let row = `
+            <tr>
+                <td>${student.id}</td>
+                <td>${student.firstName}</td>
+                <td>${student.lastName}</td>
+                <td>${student.age}</td>
+            </tr>
+        `;
+
+        table.innerHTML += row;
+
+    });
+}
+
+
+// UPDATE
+function updateStudent() {
+
+    let id = document.getElementById("studentId").value;
+
+    let student = students.find(function(student) {
+        return student.id === id;
+    });
+
+    if (!student) {
+        alert("Student ID not found.");
+        return;
+    }
+
+    student.firstName = document.getElementById("firstName").value;
+    student.lastName = document.getElementById("lastName").value;
+    student.age = document.getElementById("age").value;
+
+    displayStudents();
+    clearForm();
+
+    alert("Student updated successfully!");
+}
+
+
+// DELETE
+function deleteStudent() {
+
+    let id = document.getElementById("studentId").value;
+
+    let index = students.findIndex(function(student) {
+        return student.id === id;
+    });
+
+    if (index === -1) {
+        alert("Student ID not found.");
+        return;
+    }
+
+    students.splice(index, 1);
+
+    displayStudents();
+    clearForm();
+
+    alert("Student deleted successfully!");
+}
+
+
+// CLEAR
+function clearForm() {
+
+    document.getElementById("studentId").value = "";
+    document.getElementById("firstName").value = "";
+    document.getElementById("lastName").value = "";
+    document.getElementById("age").value = "";
+
+}
+
+</script>
+
+</body>
+</html>
+```
